@@ -1,0 +1,1445 @@
+:root {
+  --studio-bg: #e7e1d6;
+  --alabaster: #f4efe6;
+  --porcelain: #eee9de;
+  --ink: #2c2824;
+  --ink-muted: #8a8072;
+  --prussian: #224a81;
+  --persimmon: #de4b32;
+  --turquoise: #18a9be;
+  --ochre: #e1a122;
+  --brass-hi: #ebd397;
+  --brass-mid: #c59f54;
+  --brass-lo: #7e5f29;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 24% 18%, #f1ece3 0%, #e4ddd1 58%, #d7cfc1 100%);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viewport-shell {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   1600x900 Spotless Smoked-Oak & 600g Alabaster Cotton-Rag Tray Stage
+   ========================================================================= */
+.cabinet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  background: url("assets/bg_tray_banana3.jpg") center / 1600px 900px no-repeat;
+  box-shadow: 0 36px 90px rgba(48, 37, 24, 0.25), 0 6px 18px rgba(48, 37, 24, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+/* =========================================================================
+   Living Afternoon Olive-Branch Dappled Sunlight Shadow (14s breeze sway)
+   ========================================================================= */
+.foliage-breeze {
+  position: absolute;
+  left: -18px;
+  top: -14px;
+  width: 540px;
+  height: 420px;
+  pointer-events: none;
+  z-index: 540;
+  opacity: 0.10;
+  mix-blend-mode: multiply;
+  transform-origin: 0% 0%;
+  animation: oliveBreeze 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes oliveBreeze {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+    opacity: 0.09;
+  }
+  32% {
+    transform: translate3d(2.6px, 1.8px, 0) rotate(0.42deg);
+    opacity: 0.115;
+  }
+  68% {
+    transform: translate3d(-1.4px, 2.2px, 0) rotate(-0.28deg);
+    opacity: 0.095;
+  }
+}
+
+/* =========================================================================
+   Whisper-Quiet Frameless Gallery Micro-Icons (Outside Top-Right Oak Rim)
+   ========================================================================= */
+.gallery-controls {
+  position: absolute;
+  left: 906px;
+  top: 52px;
+  z-index: 440;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.micro-icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #5e503e;
+  opacity: 0.36;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: opacity 200ms ease, color 200ms ease, transform 140ms ease, background-color 200ms ease;
+}
+
+.micro-icon-btn[hidden] {
+  display: none;
+}
+
+.micro-icon-btn:hover,
+.micro-icon-btn:focus-visible {
+  opacity: 0.9;
+  color: #2e251b;
+  background-color: rgba(255, 251, 244, 0.42);
+  outline: none;
+}
+
+.micro-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.micro-icon-btn .icon-sound-off {
+  display: none;
+}
+.micro-icon-btn[aria-pressed="true"] .icon-sound-on {
+  display: none;
+}
+.micro-icon-btn[aria-pressed="true"] .icon-sound-off {
+  display: block;
+}
+
+/* Archival Hint Popover (Quiet cotton-paper note when summoned) */
+.hint-popover {
+  position: absolute;
+  left: 668px;
+  top: 88px;
+  z-index: 480;
+  width: 332px;
+  background: rgba(251, 247, 239, 0.96);
+  border: 1px solid rgba(196, 178, 144, 0.72);
+  border-radius: 10px;
+  padding: 15px 18px 14px;
+  box-shadow: 0 18px 42px rgba(48, 36, 22, 0.18), 0 2px 6px rgba(48, 36, 22, 0.08);
+  backdrop-filter: blur(6px);
+  animation: noteReveal 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hint-popover[hidden] {
+  display: none;
+}
+
+.hint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--prussian);
+}
+
+.hint-close {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.hint-close:hover {
+  color: var(--ink);
+}
+
+.hint-body {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #363029;
+}
+
+.hint-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hint-next-btn {
+  appearance: none;
+  border: 1px solid rgba(182, 152, 92, 0.55);
+  background: rgba(247, 240, 226, 0.88);
+  color: #5a4828;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.hint-next-btn:hover {
+  background: #fffcf4;
+  border-color: var(--brass-mid);
+}
+
+@keyframes noteReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   LEFT: Inner Oak Tray Cavity (108, 115) 896 x 677
+   Cotton Paper Sheet sits at local x:37..864 (w:827), y:40..641 (h:601)
+   Double-debossed border center: (447, 344)
+   ========================================================================= */
+.drawer-well {
+  position: absolute;
+  left: 108px;
+  top: 115px;
+  width: 896px;
+  height: 677px;
+  overflow: hidden;
+}
+
+/* Physical Drawer Sheet Container for Elegant Slide-Out / Slide-In Choreography */
+.drawer-sheet {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  transition: transform 440ms cubic-bezier(0.32, 0.04, 0.2, 1), opacity 380ms ease;
+}
+
+.drawer-sheet.is-sliding-out {
+  transform: translate3d(135px, 38px, 0) scale(0.986);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-sheet.is-entering-prep {
+  transition: none !important;
+  transform: translate3d(-120px, -24px, 0) scale(0.988);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-sheet.is-sliding-in {
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), opacity 360ms ease;
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+/* Strict 3-Class Object Layers (NO numeric z-index on wrappers!) */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.obj-env {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Static Puzzle Anchors: flat-mounted onto the 600g cotton paper */
+.obj-static-puzzle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.obj-static-puzzle.has-paper-edge {
+  filter: drop-shadow(1.5px 2.5px 3.5px rgba(56, 44, 28, 0.14));
+}
+
+/* =========================================================================
+   DECOUPLED LIGHT-LOCKED SHADOW ENGINE (35° Top-Left Afternoon Sunlight!)
+   - .piece-root NEVER rotates! Only translates in screen space.
+   - Because CSS drop-shadow on .piece-root evaluates AFTER .piece-body rotates,
+     the dual contact + ambient cast shadow stays 100% locked to screen bottom-right
+     at EVERY 45° rotation angle (0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°)!
+   ========================================================================= */
+.piece-root {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, filter;
+  transition: filter 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Dual physical shadow: crisp 2mm contact edge + soft warm afternoon cast shadow toward bottom-right */
+  filter:
+    drop-shadow(2px 3px 2px rgba(34, 24, 14, 0.25))
+    drop-shadow(9px 14px 12px rgba(42, 30, 16, 0.22));
+}
+
+.piece-root.is-hovering {
+  filter:
+    drop-shadow(2.5px 4px 2.5px rgba(34, 24, 14, 0.24))
+    drop-shadow(12px 18px 16px rgba(42, 30, 16, 0.27));
+}
+
+.piece-root.is-lifting {
+  filter:
+    drop-shadow(3px 5px 4px rgba(34, 24, 14, 0.16))
+    drop-shadow(20px 28px 24px rgba(40, 28, 14, 0.34));
+}
+
+.piece-root.is-snapped {
+  filter:
+    drop-shadow(1.5px 2.2px 1.6px rgba(34, 24, 14, 0.22))
+    drop-shadow(3.5px 5.5px 5.5px rgba(42, 30, 16, 0.14));
+}
+
+.piece-root.is-snapping {
+  transition: transform 230ms cubic-bezier(0.2, 1.18, 0.3, 1), filter 210ms ease;
+}
+
+/* Luminous Translucent Colored Caustic Shadows for Level 3 Jewel Acetate Sheets! */
+.piece-root.eraser-red {
+  filter:
+    drop-shadow(2px 3px 2px rgba(148, 34, 16, 0.24))
+    drop-shadow(15px 21px 12px rgba(226, 68, 40, 0.56));
+}
+.piece-root.eraser-red.is-lifting {
+  filter:
+    drop-shadow(3px 5px 4px rgba(148, 34, 16, 0.18))
+    drop-shadow(24px 32px 18px rgba(226, 68, 40, 0.62));
+}
+.piece-root.eraser-red.is-snapped {
+  filter:
+    drop-shadow(1.5px 2px 1.5px rgba(148, 34, 16, 0.18))
+    drop-shadow(5px 8px 6px rgba(226, 68, 40, 0.24));
+}
+
+.piece-root.eraser-cyan {
+  filter:
+    drop-shadow(2px 3px 2px rgba(10, 86, 102, 0.24))
+    drop-shadow(15px 21px 12px rgba(20, 168, 192, 0.56));
+}
+.piece-root.eraser-cyan.is-lifting {
+  filter:
+    drop-shadow(3px 5px 4px rgba(10, 86, 102, 0.18))
+    drop-shadow(24px 32px 18px rgba(20, 168, 192, 0.62));
+}
+.piece-root.eraser-cyan.is-snapped {
+  filter:
+    drop-shadow(1.5px 2px 1.5px rgba(10, 86, 102, 0.18))
+    drop-shadow(5px 8px 6px rgba(20, 168, 192, 0.24));
+}
+
+.piece-root.eraser-yellow {
+  filter:
+    drop-shadow(2px 3px 2px rgba(142, 92, 10, 0.24))
+    drop-shadow(15px 21px 12px rgba(232, 166, 28, 0.58));
+}
+.piece-root.eraser-yellow.is-lifting {
+  filter:
+    drop-shadow(3px 5px 4px rgba(142, 92, 10, 0.18))
+    drop-shadow(24px 32px 18px rgba(232, 166, 28, 0.64));
+}
+.piece-root.eraser-yellow.is-snapped {
+  filter:
+    drop-shadow(1.5px 2px 1.5px rgba(142, 92, 10, 0.18))
+    drop-shadow(5px 8px 6px rgba(232, 166, 28, 0.26));
+}
+
+/* Jewel Acetate optical contact clarity: rich saturated glass when fanned, crisp high-transmission when flat-snapped! */
+.piece-root .acetate-fill {
+  transition: opacity 220ms ease;
+}
+.piece-root.is-snapped .acetate-fill {
+  opacity: 0.20;
+}
+
+/* Level 06 Translucent Vellum Overprint Sheets */
+.piece-root.is-vellum {
+  filter:
+    drop-shadow(1.5px 2.5px 2px rgba(48, 38, 24, 0.18))
+    drop-shadow(7px 11px 10px rgba(52, 40, 24, 0.14));
+}
+.piece-root.is-vellum.is-snapped {
+  filter:
+    drop-shadow(1px 1.5px 1px rgba(48, 38, 24, 0.14));
+}
+
+/* Circular hit-testing so invisible square SVG corners never intercept clicks on outer dials! */
+.piece-root.is-circular .piece-body {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Level 05 Burnt Matchsticks: crisp tight wood shadow */
+.piece-root.is-match {
+  filter:
+    drop-shadow(1.5px 2.5px 1.8px rgba(30, 22, 14, 0.34))
+    drop-shadow(4px 6px 5px rgba(34, 24, 14, 0.24));
+}
+.piece-root.is-match.is-lifting {
+  filter:
+    drop-shadow(2px 4px 3px rgba(30, 22, 14, 0.20))
+    drop-shadow(12px 18px 14px rgba(34, 24, 14, 0.34));
+}
+.piece-root.is-match.is-snapped {
+  filter:
+    drop-shadow(1px 1.5px 1.2px rgba(30, 22, 14, 0.26));
+}
+
+/* Level 04 Optical Louver Grating Cards */
+.piece-root.is-louver {
+  filter:
+    drop-shadow(1.5px 2.5px 2px rgba(42, 32, 18, 0.22))
+    drop-shadow(7px 11px 9px rgba(44, 34, 18, 0.16));
+}
+.piece-root.is-louver.is-snapped {
+  filter:
+    drop-shadow(1px 1.5px 1px rgba(42, 32, 18, 0.16));
+}
+
+/* Level 07A Animated Sunbeam Dust Motes & Specular Flare Shimmer */
+.l7-beam-motes {
+  stroke-dasharray: 2 18 1 14 3 22;
+  animation: sunbeamFlow 2.6s linear infinite;
+}
+
+@keyframes sunbeamFlow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -120; }
+}
+
+/* Level 07A Brass Optical Hand Mirrors */
+.piece-root.is-mirror {
+  filter:
+    drop-shadow(1.5px 2.5px 2px rgba(38, 28, 12, 0.30))
+    drop-shadow(6px 9px 8px rgba(42, 30, 14, 0.22));
+}
+.piece-root.is-mirror.is-snapped {
+  filter:
+    drop-shadow(1px 2px 1.6px rgba(38, 28, 12, 0.28));
+}
+
+/* Inner Rotating Interactive Piece Body (Click=Rotate 45° / Drag=Move) */
+.piece-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.piece-root.is-lifting .piece-body {
+  cursor: grabbing;
+}
+
+.piece-root.is-pinned .piece-body {
+  cursor: pointer;
+}
+
+.piece-body.is-rotating {
+  transition: transform 215ms cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.piece-body.is-settling {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Restrained 0.35s Warm-Gold Sheen Sweep on Magnetic Snap */
+.piece-body::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(244, 214, 134, 0.44) 48%,
+    rgba(255, 246, 212, 0.62) 52%,
+    transparent 74%
+  );
+  background-size: 240% 240%;
+  background-position: 120% 0%;
+}
+
+.piece-root.just-snapped .piece-body::after {
+  animation: goldSnapSweep 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes goldSnapSweep {
+  0% {
+    opacity: 0;
+    background-position: 130% 0%;
+  }
+  28% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    background-position: -40% 100%;
+  }
+}
+
+/* First-Time Whisper Gesture Prompt Outside Bottom Oak Rim */
+.verb-hint {
+  position: absolute;
+  left: 556px;
+  top: 838px;
+  transform: translateX(-50%);
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  color: #5b4d3c;
+  opacity: 0.84;
+  pointer-events: none;
+  transition: opacity 850ms ease, transform 850ms ease;
+}
+
+.verb-hint .verb-sep {
+  color: var(--brass-lo);
+}
+
+.verb-hint.is-dismissed {
+  opacity: 0;
+  transform: translateX(-50%) translateY(4px);
+}
+
+.gallery-whisper {
+  position: absolute;
+  left: 556px;
+  top: 838px;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 415;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #533e1e;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.gallery-whisper.is-visible {
+  opacity: 0.94;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================================
+   RIGHT PANEL: 1:1 Sculptural Dieter Rams Porcelain & Brushed-Brass Hardware
+   Fused directly inside the blind-debossed vertical groove of bg_tray_banana3.jpg
+   Exact groove bounds: left: 1102px, top: 98px, width: 403px, height: 701px
+   ========================================================================= */
+.side-panel {
+  position: absolute;
+  left: 1102px;
+  top: 98px;
+  width: 403px;
+  height: 701px;
+  background: transparent;
+}
+
+.lock-housing {
+  position: absolute;
+  inset: 0;
+}
+
+.lock-housing.is-error {
+  animation: shakeError 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* 1. Four Recessed Amber Jewel Indicator Pearls (y: 214px on stage -> top: 116px) */
+.bulb-row {
+  position: absolute;
+  left: 50%;
+  top: 115px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.bulb {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #c0a36a 0%, #866a38 56%, #4c391a 100%);
+  border: 1.5px solid #4a3a1f;
+  box-shadow:
+    inset 1.5px 2px 3px rgba(24, 15, 4, 0.55),
+    inset -1px -1.5px 2px rgba(246, 224, 166, 0.32),
+    -1px -1.5px 2px rgba(108, 96, 80, 0.42),
+    1.5px 2px 2px rgba(255, 253, 248, 0.78);
+  transition: background 180ms ease, box-shadow 220ms ease, border-color 180ms ease;
+}
+
+.bulb.is-lit,
+.bulb.is-ok {
+  border-color: #c8861e;
+  background: radial-gradient(circle at 40% 36%, #fffef2 0%, #ffe08a 42%, #e8a228 82%, #b56c0c 100%);
+  box-shadow:
+    0 0 10px rgba(255, 204, 82, 0.95),
+    0 0 22px rgba(238, 162, 34, 0.52),
+    inset 0 0 4px rgba(255, 252, 232, 0.9);
+}
+
+.bulb.is-cascade {
+  transform: scale(1.08);
+  border-color: #d89a2c;
+  background: radial-gradient(circle at 40% 36%, #ffffff 0%, #ffea9e 46%, #f0ad2e 85%, #be7412 100%);
+  box-shadow:
+    0 0 14px rgba(255, 214, 96, 1),
+    0 0 30px rgba(242, 174, 38, 0.68),
+    inset 0 0 6px rgba(255, 255, 242, 0.95);
+}
+
+.bulb.is-wrong {
+  border-color: #9e2d1b;
+  background: radial-gradient(circle at 38% 34%, #ffe2dc 0%, #e4583f 56%, #992212 100%);
+  box-shadow:
+    0 0 12px rgba(224, 78, 52, 0.85),
+    0 0 22px rgba(212, 58, 34, 0.42);
+}
+
+/* 2. Deep Charcoal Mechanical Keypad Bezel (y: 303px on stage -> top: 205px) */
+.keypad-well {
+  position: absolute;
+  left: 50%;
+  top: 205px;
+  transform: translateX(-50%);
+  width: 302px;
+  height: 202px;
+  padding: 5px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #1b1713 0%, #2a241e 55%, #1e1a16 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(10, 8, 6, 0.92),
+    -1.5px -1.5px 2px rgba(136, 126, 112, 0.45),
+    1.5px 2px 1px rgba(255, 253, 248, 0.85);
+}
+
+.keypad-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 5px;
+}
+
+/* Sculpted Thick-Skirted Concave Ceramic Keycaps (1:1 Banana3 Concept!) */
+.keycap {
+  position: relative;
+  appearance: none;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(
+    145deg,
+    #fdfbf6 0%,
+    #f3efe5 36%,
+    #dcd4c5 76%,
+    #bfb6a6 100%
+  );
+  box-shadow:
+    0 5px 0 #8a8070,
+    2px 6px 8px rgba(8, 6, 4, 0.78),
+    inset 1.5px 1.5px 1px rgba(255, 254, 250, 0.96),
+    inset -2.5px -3.5px 5px rgba(118, 108, 92, 0.52);
+  transition:
+    transform 75ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 75ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 140ms ease;
+}
+
+/* Inner Scooped Concave Finger Well (Optically inverted shading: soft shade top-left, warm glow bottom-right) */
+.keycap-dish {
+  position: absolute;
+  inset: 7px 8px 11px 8px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 68% 66%,
+    #faf7f0 0%,
+    #efeae0 48%,
+    #dfd8ca 86%,
+    #d4ccbc 100%
+  );
+  box-shadow:
+    inset 2.5px 3px 5px rgba(134, 123, 106, 0.36),
+    inset -2px -2px 4px rgba(255, 254, 250, 0.88),
+    0 1px 0 rgba(255, 254, 250, 0.65);
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+
+/* Slender Architectural Debossed Engraving A-F */
+.keycap-glyph {
+  font-family: "Bahnschrift", "Segoe UI Light", "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  color: #9e9486;
+  letter-spacing: 0.5px;
+  text-shadow:
+    -0.5px -1px 0 rgba(88, 78, 64, 0.34),
+    0.5px 1px 0 rgba(255, 254, 250, 0.88);
+  transition: color 120ms ease, text-shadow 120ms ease;
+}
+
+.keycap:hover {
+  filter: brightness(1.02);
+}
+
+.keycap:hover .keycap-glyph {
+  color: #7c7163;
+}
+
+/* Subtle tactile cue for keys currently in the 4-char buffer (never garish!) */
+.keycap.is-entered {
+  transform: translateY(1.2px);
+  box-shadow:
+    0 3.8px 0 #8a7f6d,
+    1.5px 4.5px 6px rgba(8, 6, 4, 0.72),
+    inset 1.5px 1.5px 1px rgba(255, 252, 240, 0.94),
+    inset -2px -2.5px 4px rgba(146, 124, 82, 0.42),
+    0 0 0 1px rgba(212, 174, 96, 0.32);
+}
+
+.keycap.is-entered .keycap-glyph {
+  color: #6f624f;
+}
+
+/* Deep Mechanical Press Compression */
+.keycap:active,
+.keycap.is-pressing {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #766c5d,
+    0 1.5px 3px rgba(8, 6, 4, 0.8),
+    inset 1px 1px 2px rgba(255, 251, 236, 0.75),
+    inset -1.5px -2px 4px rgba(114, 102, 84, 0.46),
+    0 0 8px rgba(226, 178, 82, 0.24);
+}
+
+.keycap:active .keycap-dish,
+.keycap.is-pressing .keycap-dish {
+  background: radial-gradient(
+    circle at 66% 64%,
+    #f4efe4 0%,
+    #e8e1d3 52%,
+    #d7cebd 100%
+  );
+}
+
+.keycap:active .keycap-glyph,
+.keycap.is-pressing .keycap-glyph {
+  color: #5b4d38;
+}
+
+/* 3. Pure Solid Horizontally Brushed Satin-Brass Push Bar (y: 551px on stage -> top: 453px) */
+.brass-well {
+  position: absolute;
+  left: 50%;
+  top: 453px;
+  transform: translateX(-50%);
+  width: 302px;
+  height: 89px;
+  padding: 5.5px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1b1712 0%, #2a231b 55%, #1b1610 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.88),
+    inset 0 0 0 1px rgba(10, 8, 5, 0.95),
+    -1.5px -1.5px 2px rgba(136, 126, 112, 0.45),
+    1.5px 2px 1px rgba(255, 253, 248, 0.85);
+}
+
+.brass-bar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  padding: 0;
+  border: 1px solid #6b5022;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 246, 214, 0.34) 0%,
+      rgba(255, 246, 214, 0.04) 16%,
+      rgba(48, 32, 10, 0.02) 78%,
+      rgba(36, 24, 6, 0.34) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #846531 0%,
+      #ac8a4b 15%,
+      #dfc78a 42%,
+      #e6d096 50%,
+      #caa762 66%,
+      #9d7a3c 87%,
+      #785a27 100%
+    );
+  box-shadow:
+    0 4px 0 #563e18,
+    2px 5px 8px rgba(8, 6, 3, 0.78),
+    inset 0 1.5px 1px rgba(255, 248, 224, 0.72),
+    inset 0 -2px 3px rgba(64, 44, 14, 0.45);
+  transition:
+    transform 95ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 95ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease;
+}
+
+/* Fine Horizontal Brushed-Metal Micro-Grain */
+.brass-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 249, 228, 0.075) 0px,
+    rgba(255, 249, 228, 0.075) 1px,
+    rgba(46, 32, 10, 0.055) 1px,
+    rgba(46, 32, 10, 0.055) 2px
+  );
+}
+
+/* Specular Light Glint Sweeping Across Brushed Brass on Hover */
+.brass-bar::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 38%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.36) 46%,
+    rgba(255, 252, 240, 0.56) 52%,
+    transparent 100%
+  );
+  transform: translateX(0) skewX(-16deg);
+  opacity: 0;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.brass-bar:hover::after {
+  opacity: 1;
+  transform: translateX(460%) skewX(-16deg);
+}
+
+/* Chamfered Recessed Architectural Inner Face Bevel (Exact match to Banana3 concept!) */
+.brass-bevel {
+  position: absolute;
+  inset: 7px 9px 9px 9px;
+  border-radius: 4px;
+  pointer-events: none;
+  border: 1px solid rgba(72, 50, 16, 0.24);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 246, 214, 0.42),
+    inset -1px -1px 2px rgba(62, 42, 12, 0.28);
+}
+
+.brass-bar:hover {
+  filter: brightness(1.045);
+}
+
+.brass-bar.is-ready {
+  box-shadow:
+    0 4px 0 #563e18,
+    2px 5px 8px rgba(8, 6, 3, 0.78),
+    0 0 14px rgba(235, 188, 86, 0.42),
+    inset 0 1.5px 1px rgba(255, 250, 228, 0.82),
+    inset 0 -2px 3px rgba(64, 44, 14, 0.42);
+}
+
+.brass-bar:active,
+.brass-bar.is-pressing {
+  transform: translateY(3px) scale(0.994);
+  box-shadow:
+    0 1px 0 #483312,
+    0 1.5px 3px rgba(8, 6, 3, 0.82),
+    inset 0 2px 5px rgba(56, 38, 12, 0.48),
+    inset 0 -1px 1px rgba(255, 244, 206, 0.25);
+}
+
+/* 4. Tiny Machined Recessed Brass Reset Micro-Pin */
+.btn-clear-pin {
+  position: absolute;
+  right: 50px;
+  top: 552px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 88, 48, 0.65);
+  background: radial-gradient(circle at 38% 35%, #d6bc86 0%, #987840 68%, #604820 100%);
+  box-shadow:
+    inset 1px 1.5px 2px rgba(36, 24, 8, 0.5),
+    1px 1px 0 rgba(255, 253, 248, 0.8);
+  cursor: pointer;
+  opacity: 0.68;
+  display: grid;
+  place-items: center;
+  transition: opacity 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+}
+
+.btn-clear-pin::after {
+  content: "×";
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(46, 30, 8, 0.72);
+  transform: translateY(-0.5px);
+}
+
+.btn-clear-pin:hover,
+.btn-clear-pin:focus-visible {
+  opacity: 1;
+  transform: scale(1.18);
+  box-shadow:
+    0 0 8px rgba(224, 174, 72, 0.55),
+    inset 1px 1px 1.5px rgba(36, 24, 8, 0.42);
+  outline: none;
+}
+
+.btn-clear-pin:active {
+  transform: scale(0.92);
+}
+
+/* 5. Eight Recessed Brass Drawer-Slot Pips (y: 695px on stage -> top: 597px) */
+.drawer-pips-wrap {
+  position: absolute;
+  left: 50%;
+  top: 597px;
+  transform: translateX(-50%);
+}
+
+.drawer-pips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+}
+
+.drawer-pip {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.2px solid #594524;
+  background: radial-gradient(circle at 38% 34%, #bfa167 0%, #866936 62%, #523d1b 100%);
+  box-shadow:
+    inset 1.5px 1.8px 2.5px rgba(30, 20, 6, 0.55),
+    inset -1px -1px 1.5px rgba(244, 220, 160, 0.28),
+    -1px -1px 1.5px rgba(114, 102, 86, 0.42),
+    1px 1.5px 1.5px rgba(255, 253, 248, 0.8);
+  pointer-events: none;
+  transition: transform 150ms ease, box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+
+/* Solved drawer: warm luminous champagne-amber pearl */
+.drawer-pip.is-solved {
+  border-color: #c28d2c;
+  background: radial-gradient(circle at 38% 35%, #fff9de 0%, #f6cd6d 54%, #c6861e 100%);
+  box-shadow:
+    0 0 8px rgba(242, 188, 70, 0.72),
+    0 0 3px rgba(255, 236, 166, 0.85),
+    inset 0 0 2px rgba(255, 252, 235, 0.8);
+}
+
+/* Current active drawer: radiant amber jewel */
+.drawer-pip.is-current {
+  border-color: #cf8a1e;
+  background: radial-gradient(circle at 38% 35%, #ffffff 0%, #ffe085 46%, #e49c20 88%, #b36c0c 100%);
+  box-shadow:
+    0 0 12px rgba(255, 202, 74, 0.96),
+    0 0 22px rgba(240, 166, 36, 0.52),
+    inset 0 0 3px rgba(255, 254, 242, 0.95);
+  transform: scale(1.16);
+}
+
+.drawer-pip.is-future {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.drawer-pip.is-celebrating {
+  animation: pipShimmer 600ms ease;
+}
+
+@keyframes pipShimmer {
+  0%, 100% { transform: scale(1.16); }
+  45% { transform: scale(1.42); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  36% { transform: translateX(6px); }
+  54% { transform: translateX(-4.5px); }
+  72% { transform: translateX(4.5px); }
+  88% { transform: translateX(-2px); }
+}
+
+/* =========================================================================
+   M3 GRAND SUNLIT DESK INTERACTIVE HUB PANORAMA (Elevated Minimalism)
+   ========================================================================= */
+.hub-back-btn {
+  appearance: none;
+  position: absolute;
+  left: 108px;
+  top: 46px;
+  z-index: 440;
+  height: 36px;
+  padding: 0 15px 0 11px;
+  border-radius: 18px;
+  border: 1.2px solid rgba(176, 142, 76, 0.72);
+  background: linear-gradient(180deg, rgba(252, 248, 238, 0.94) 0%, rgba(238, 230, 214, 0.92) 100%);
+  color: #3f311f;
+  box-shadow:
+    0 3px 10px rgba(48, 36, 20, 0.14),
+    inset 0 1px 0 rgba(255, 254, 248, 0.92);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hub-back-btn:hover,
+.hub-back-btn:focus-visible {
+  transform: translateX(-2px);
+  border-color: #b88b35;
+  background: linear-gradient(180deg, #fffdf8 0%, #f4ebd8 100%);
+  color: #24190c;
+  box-shadow:
+    0 5px 14px rgba(48, 36, 20, 0.18),
+    0 0 0 2px rgba(212, 172, 86, 0.22),
+    inset 0 1px 0 #ffffff;
+  outline: none;
+}
+
+.hub-back-btn:active {
+  transform: translateX(-1px) scale(0.97);
+}
+
+.hub-back-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1;
+}
+
+.hub-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  background: url("assets/bg_hub_room_banana3.jpg") center / 1600px 900px no-repeat;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: 800px 450px;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease;
+}
+
+.cabinet.view-drawer .hub-scene {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hub-scene.is-zooming-in {
+  transform: scale(1.64);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hub-scene.is-zooming-out-prep {
+  transition: none !important;
+  transform: scale(1.48);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Quiet Blind-Letterpress Editorial Header Tucked Cleanly on Sunlit Plaster Wall */
+.hub-header {
+  position: absolute;
+  left: 50.8%;
+  top: 40px;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hub-title {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-size: 31px;
+  font-weight: 500;
+  letter-spacing: 11px;
+  padding-left: 11px;
+  color: #5b4d3a;
+  text-shadow:
+    0 1px 0 rgba(255, 253, 248, 0.85),
+    0 -0.5px 0 rgba(72, 58, 40, 0.16);
+}
+
+.hub-rule {
+  width: 64px;
+  height: 1px;
+  margin: 9px auto 7px;
+  background: linear-gradient(90deg, transparent, rgba(196, 158, 82, 0.72), transparent);
+}
+
+.hub-subtitle {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  letter-spacing: 5.5px;
+  padding-left: 5.5px;
+  color: #93846f;
+}
+
+.hub-controls {
+  position: absolute;
+  right: 34px;
+  top: 28px;
+  z-index: 520;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hub-clear-btn.is-armed {
+  opacity: 0.95;
+  color: #b23b26;
+  background-color: rgba(255, 244, 240, 0.72);
+}
+
+/* 8 Interactive Curio Hotspots Layer */
+.hub-hotspots {
+  position: absolute;
+  inset: 0;
+}
+
+.hub-spot {
+  position: absolute;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-spot:focus-visible {
+  outline: 1.5px dashed rgba(198, 156, 72, 0.78);
+  outline-offset: 4px;
+}
+
+/* Whisper-soft warmth on hover (no jarring bright yellow disc!) */
+.hub-spot-aura {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 218, 0.22) 0%,
+    rgba(232, 192, 104, 0.08) 52%,
+    transparent 76%
+  );
+  transition: opacity 280ms ease;
+}
+
+.hub-spot:hover .hub-spot-aura,
+.hub-spot:focus-visible .hub-spot-aura {
+  opacity: 0.75;
+}
+
+.hub-spot.is-solved .hub-spot-aura {
+  opacity: 0.45;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 134, 0.24) 0%,
+    rgba(228, 168, 48, 0.06) 54%,
+    transparent 76%
+  );
+}
+
+/* Unmistakable Always-Visible Concentric Water-Ripple Beacon for Unsolved Room Objects */
+.hub-beacon {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.hub-ripple-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 244, 206, 0.94);
+  box-shadow:
+    0 0 8px rgba(196, 146, 40, 0.65),
+    inset 0 0 4px rgba(255, 248, 224, 0.55);
+  animation: hubWaterRipple 3.0s cubic-bezier(0.16, 0.68, 0.34, 1) infinite;
+}
+
+.hub-ripple-ring.ring-2 {
+  animation-delay: 1.0s;
+}
+
+.hub-ripple-ring.ring-3 {
+  animation-delay: 2.0s;
+}
+
+.hub-beacon-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(124, 86, 20, 0.85);
+  background: radial-gradient(circle at 36% 34%, #ffffff 0%, #ffe69a 52%, #d49c2a 100%);
+  box-shadow:
+    0 0 12px rgba(255, 214, 98, 0.96),
+    0 1px 4px rgba(48, 32, 8, 0.42);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.hub-spot:hover .hub-beacon-dot {
+  transform: scale(1.26);
+  box-shadow:
+    0 0 16px rgba(255, 224, 120, 1),
+    0 1px 5px rgba(48, 32, 8, 0.48);
+}
+
+/* Solved Collectible Starlight Beacon (4-Point Warm Amber Star) */
+.hub-star-seal {
+  display: none;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 8px rgba(240, 178, 46, 0.92));
+}
+
+.hub-spot.is-solved .hub-ripple-ring,
+.hub-spot.is-solved .hub-beacon-dot {
+  display: none;
+}
+
+.hub-spot.is-solved .hub-star-seal {
+  display: block;
+  animation: starBreath 4.2s ease-in-out infinite;
+}
+
+.hub-spot.just-collected .hub-star-seal {
+  animation: starCelebrate 780ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+/* Whisper-Quiet Museum Placard Caption on Hover (Readable over sunlit wall, oak, or linen!) */
+.hub-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+  background: rgba(251, 247, 238, 0.88);
+  border: 1px solid rgba(196, 158, 82, 0.56);
+  box-shadow: 0 4px 14px rgba(42, 30, 14, 0.14);
+  backdrop-filter: blur(5px);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: #3d3020;
+  opacity: 0;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-spot.cap-top .hub-caption {
+  bottom: auto;
+  top: -16px;
+}
+
+.hub-spot:hover .hub-caption,
+.hub-spot:focus-visible .hub-caption {
+  opacity: 0.96;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hub-caption-code {
+  font-family: Georgia, serif;
+  color: #b58932;
+  margin-right: 5px;
+}
+
+.hub-caption-check {
+  color: #c58d24;
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+/* Bottom Minimalist Progress Constellation Tucked Cleanly on Sunlit Wooden Floor */
+.hub-footer {
+  position: absolute;
+  left: 42%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 24px 8px;
+  border-radius: 999px;
+  background: rgba(251, 246, 235, 0.80);
+  border: 1px solid rgba(194, 158, 84, 0.44);
+  box-shadow: 0 6px 20px rgba(42, 30, 14, 0.14);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.hub-pips {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hub-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(68, 52, 34, 0.34);
+  border: 1px solid rgba(54, 40, 24, 0.45);
+  transition: background 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+}
+
+.hub-pip.is-solved {
+  background: radial-gradient(circle at 38% 35%, #fff8dc 0%, #eab542 68%, #b87c16 100%);
+  border-color: #c48e2a;
+  box-shadow: 0 0 8px rgba(242, 188, 66, 0.9);
+  transform: scale(1.18);
+}
+
+.hub-progress-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #2c2115;
+  text-shadow:
+    0 1px 5px rgba(248, 239, 220, 0.78),
+    0 1px 0 rgba(255, 251, 242, 0.65);
+}
+
+.hub-progress-text.is-complete {
+  color: #3d2608;
+  font-weight: 700;
+  text-shadow:
+    0 0 10px rgba(255, 236, 176, 0.92),
+    0 1px 0 rgba(255, 251, 240, 0.72);
+}
+
+@keyframes hubWaterRipple {
+  0% {
+    transform: scale(0.26);
+    opacity: 0.92;
+  }
+  78% {
+    transform: scale(1.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.92);
+    opacity: 0;
+  }
+}
+
+@keyframes starBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes starCelebrate {
+  0% { transform: scale(0.3) rotate(-45deg); opacity: 0; }
+  55% { transform: scale(1.38) rotate(12deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}

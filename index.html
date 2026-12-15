@@ -1,425 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Chloe Chan — Marketing &amp; Consumer Insights</title>
-<meta name="description" content="Chloe Chan — MSc Marketing candidate at HKU Business School. Digital marketing, consumer insights and brand strategy, with experience at L'Oréal, HSBC and Ogilvy.">
-<meta name="author" content="Chloe Chan">
-
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Chloe Chan — Marketing &amp; Consumer Insights">
-<meta property="og:description" content="MSc Marketing candidate at HKU Business School. Digital campaigns, consumer research and marketing analytics across beauty, banking and advertising.">
-<meta property="og:locale" content="en_HK">
-<meta name="theme-color" content="#FAF6EF">
-
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-<!-- progressive enhancement flag: reveal animations only when JS is available -->
-<script>document.documentElement.classList.add('js');</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晴日百物匣 · CURIO DESK</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23224a81'/%3E%3Cpath d='M16 5 Q17.4 14.6 27 16 Q17.4 17.4 16 27 Q14.6 17.4 5 16 Q14.6 14.6 16 5 Z' fill='%23e5c372'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
-
 <body>
+  <!-- Shared Archival Paper Patterns, Hand-Torn Deckled Edges & Fine Risograph Pigment Filters -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <pattern id="pat-prussian" patternUnits="userSpaceOnUse" width="256" height="256">
+        <image href="assets/tex_prussian.jpg" width="256" height="256" preserveAspectRatio="xMidYMid slice" />
+      </pattern>
+      <pattern id="pat-alabaster" patternUnits="userSpaceOnUse" width="256" height="256">
+        <image href="assets/tex_alabaster.jpg" width="256" height="256" preserveAspectRatio="xMidYMid slice" />
+      </pattern>
 
-<a class="skip" href="#main">Skip to content</a>
+      <!-- Organic handmade 600g cotton-rag deckled edge for Prussian cardstock -->
+      <filter id="deckled-edge" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="17" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
 
-<header class="masthead wrap">
-  <div class="kicker">
-    <span>Curriculum Vitae &nbsp;/&nbsp; Portfolio</span>
-    <span class="k-right">Hong Kong SAR</span>
-  </div>
+      <!-- Delicate softer hand-torn edge for Level 2 printmaking ribbons -->
+      <filter id="deckled-ribbon" x="-3%" y="-6%" width="106%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.068" numOctaves="3" seed="29" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
 
-  <div class="hero-grid">
-    <div class="hero-text">
-      <h1>Chloe<br><em>Chan</em></h1>
-
-      <p class="deck">Marketing postgraduate turning consumer data into brand and growth decisions — trained at HKU and HKUST, tested at L'Oréal, HSBC and Ogilvy.</p>
-
-      <div class="hero-meta">
-        <span>MSc Marketing · HKU Business School</span>
-        <span>Digital Marketing</span>
-        <span>Consumer Insights</span>
-        <span>Brand Strategy</span>
-      </div>
-    </div>
-
-    <figure class="hero-portrait rv">
-      <img src="assets/portrait.jpg"
-           alt="Portrait of Chloe Chan"
-           width="900" height="900"
-           decoding="async">
-    </figure>
-  </div>
-
-  <div class="rule-thick"></div>
-  <div class="rule-thin"></div>
-</header>
-
-<div class="layout wrap">
-
-  <aside aria-label="Contact and quick facts">
-    <div class="side-block">
-      <div class="side-label">Contact</div>
-      <p><a href="mailto:chloe.chan.marketing@hku.com">chloe.chan.marketing@hku.com</a></p>
-      <p><a href="tel:+85251234567">+852 5123 4567</a></p>
-      <!-- TODO: replace with your real LinkedIn URL (the CV link contains "-demo") -->
-      <p><a href="https://linkedin.com/in/chloe-chan-marketing-demo" target="_blank" rel="noopener">linkedin.com/in/chloe-chan-marketing</a></p>
-    </div>
-
-    <div class="side-block">
-      <div class="side-label">Focus</div>
-      <ul>
-        <li>Digital marketing</li>
-        <li>Consumer insights</li>
-        <li>Brand strategy</li>
-        <li>Marketing analytics</li>
-        <li>CRM</li>
-      </ul>
-    </div>
-
-    <div class="side-block">
-      <div class="side-label">Languages</div>
-      <div class="lang-row"><span>Cantonese</span><span>Native</span></div>
-      <div class="lang-row"><span>English</span><span>Professional</span></div>
-      <div class="lang-row"><span>Mandarin</span><span>Professional</span></div>
-    </div>
-
-    <div class="side-block">
-      <div class="side-label">Certifications</div>
-      <ul>
-        <li>Google Analytics — 2025</li>
-        <li>Meta Digital Marketing Associate — 2025</li>
-        <li>HubSpot Content Marketing — 2024</li>
-      </ul>
-    </div>
-
-    <div class="side-block">
-      <div class="side-label">Elsewhere</div>
-      <ul>
-        <li>Street photography</li>
-        <li>Trail running</li>
-        <li>Specialty coffee</li>
-        <li>Sustainable fashion</li>
-      </ul>
-    </div>
-  </aside>
-
-  <main id="main">
-
-    <section id="profile" aria-labelledby="h-profile">
-      <div class="sec-head rv">
-        <span class="sec-num">01</span>
-        <h2 id="h-profile">Profile</h2>
-        <span class="line"></span>
-      </div>
-      <p class="lede rv">Marketing postgraduate with academic training from <strong>The University of Hong Kong</strong> and <strong>The Hong Kong University of Science and Technology</strong>. Experienced in digital campaigns, consumer research, social media strategy and marketing analytics across beauty, banking and advertising. Skilled at translating customer data into practical brand and growth recommendations. Native Cantonese speaker with professional fluency in English and Mandarin.</p>
-    </section>
-
-    <section id="education" aria-labelledby="h-education">
-      <div class="sec-head rv">
-        <span class="sec-num">02</span>
-        <h2 id="h-education">Education</h2>
-        <span class="line"></span>
-      </div>
-
-      <article class="entry rv">
-        <div class="entry-when">Sep 2025<br>Aug 2026<br><span style="color:#9C3B22">Expected</span></div>
-        <div>
-          <div class="entry-org">
-            <span>The University of Hong Kong</span>
-            <span class="entry-place">HKU Business School</span>
-          </div>
-          <div class="entry-role">MSc in Marketing</div>
-          <ul>
-            <li>Focus areas: Digital Marketing, Consumer Insights, Marketing Analytics, CRM and Brand Management.</li>
-            <li>Recipient of the HKU Business School MSc Entrance Scholarship.</li>
-            <li>Consulting project: segmented Gen Z customers for a sustainable fashion start-up and proposed a creator-led campaign projected to reduce acquisition cost by 18%.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">Sep 2021<br>Jun 2025</div>
-        <div>
-          <div class="entry-org">
-            <span>The Hong Kong University of Science and Technology</span>
-            <span class="entry-place">Hong Kong SAR</span>
-          </div>
-          <div class="entry-role">BBA in Management; Minor in Marketing</div>
-          <ul>
-            <li>CGA 3.65 / 4.30; Dean's List in 2022–23 and 2023–24.</li>
-            <li>Final-year project: How Short-form Video Influences Purchase Intention among Gen Z Consumers in Hong Kong.</li>
-            <li>Semester exchange at Copenhagen Business School, Jan–May 2024; studied sustainable marketing and international branding.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section id="experience" aria-labelledby="h-experience">
-      <div class="sec-head rv">
-        <span class="sec-num">03</span>
-        <h2 id="h-experience">Experience</h2>
-        <span class="line"></span>
-      </div>
-
-      <article class="entry rv">
-        <div class="entry-when">Jun – Aug<br>2025</div>
-        <div>
-          <div class="entry-org">
-            <span>L'Oréal Hong Kong</span>
-            <span class="entry-place">Consumer Products</span>
-          </div>
-          <div class="entry-role">Marketing Intern</div>
-          <ul>
-            <li>Supported integrated campaigns across Instagram, YouTube, TikTok and retail channels; analysed weekly sales and media performance from more than 80 retail locations.</li>
-            <li>Coordinated product seeding with 35 micro-influencers and tracked reach, engagement and earned content.</li>
-            <li>Helped deliver a product launch that generated 1.2M social impressions and exceeded its engagement target by 24%.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">Jun – Aug<br>2024</div>
-        <div>
-          <div class="entry-org">
-            <span>HSBC Hong Kong</span>
-            <span class="entry-place">Wealth &amp; Personal Banking</span>
-          </div>
-          <div class="entry-role">Digital Marketing Intern</div>
-          <ul>
-            <li>Built weekly dashboards covering impressions, click-through rates, conversion rates and cost per acquisition for youth acquisition campaigns.</li>
-            <li>Supported A/B tests on email subject lines and landing-page calls to action; the winning email increased open rate by 11% and click-through rate by 7%.</li>
-            <li>Analysed more than 1,500 survey responses and summarised customer pain points for the digital product team.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">Jun – Aug<br>2023</div>
-        <div>
-          <div class="entry-org">
-            <span>Ogilvy Hong Kong</span>
-            <span class="entry-place">Hong Kong SAR</span>
-          </div>
-          <div class="entry-role">Account Management Intern</div>
-          <ul>
-            <li>Prepared competitor reviews, audience profiles, creative briefs and post-campaign reports for consumer and hospitality clients.</li>
-            <li>Monitored online conversations and translated cultural trends into weekly social-listening summaries.</li>
-            <li>Presented a Gen Z content proposal; two recommended formats were incorporated into the final campaign plan.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">Sep 2022<br>May 2023</div>
-        <div>
-          <div class="entry-org">
-            <span>Harbour &amp; Pine Coffee</span>
-            <span class="entry-place">Hong Kong SAR</span>
-          </div>
-          <div class="entry-role">Part-time Social Media &amp; Community Assistant</div>
-          <ul>
-            <li>Planned bilingual Instagram and Xiaohongshu content, growing Instagram followers from 2,800 to 4,600 in eight months.</li>
-            <li>Launched a user-generated-content campaign that attracted more than 170 customer posts and organised two community events for 120+ participants.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section id="projects" aria-labelledby="h-projects">
-      <div class="sec-head rv">
-        <span class="sec-num">04</span>
-        <h2 id="h-projects">Selected Projects</h2>
-        <span class="line"></span>
-      </div>
-
-      <div class="projects">
-        <article class="proj rv">
-          <h3>Hong Kong Sustainable Fashion Consumer Study</h3>
-          <div class="meta">2026 · Team Lead, HKU Marketing Analytics</div>
-          <p>Designed a bilingual survey with 420 valid responses and used SPSS for factor analysis, cluster analysis and regression modelling. Identified four consumer segments and recommended differentiated messages, channels and offers.</p>
-        </article>
-
-        <article class="proj rv">
-          <h3>“Hidden Hong Kong” Content Campaign</h3>
-          <div class="meta">2023 – Present · Personal Creative Project</div>
-          <p>Built a bilingual neighbourhood and street-photography account to 6,800+ organic followers; produced 90+ short videos and photo stories.</p>
-        </article>
-
-        <article class="proj rv">
-          <h3>Gen Z Beauty Trends Dashboard</h3>
-          <div class="meta">2025 · Independent Analytics Project</div>
-          <p>Cleaned publicly available social engagement data and built a Tableau dashboard comparing beauty topics, formats and engagement patterns. Translated the analysis into a sample three-month content strategy focused on high-save tutorial formats.</p>
-        </article>
-
-        <article class="proj rv">
-          <h3>Short-form Video &amp; Purchase Intention</h3>
-          <div class="meta">2025 · Final-year Research Project, HKUST</div>
-          <p>Investigated how short-form video influences purchase intention among Gen Z consumers in Hong Kong.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="leadership" aria-labelledby="h-leadership">
-      <div class="sec-head rv">
-        <span class="sec-num">05</span>
-        <h2 id="h-leadership">Leadership &amp; Community</h2>
-        <span class="line"></span>
-      </div>
-
-      <article class="entry rv">
-        <div class="entry-when">2025 – 2026</div>
-        <div>
-          <div class="entry-org"><span>HKU Marketing Society</span></div>
-          <div class="entry-role">Vice President, External Relations</div>
-          <ul>
-            <li>Led a six-member team, developed industry partnerships and delivered four events attended by more than 300 students.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">2024 – Present</div>
-        <div>
-          <div class="entry-org"><span>InspiringHK Sports Foundation</span></div>
-          <div class="entry-role">Volunteer Communications Assistant</div>
-          <ul>
-            <li>Photographs community programmes and creates bilingual participant stories and social media content.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">2022 – 2023</div>
-        <div>
-          <div class="entry-org"><span>HKUST Business Students' Union</span></div>
-          <div class="entry-role">Marketing Officer</div>
-          <ul>
-            <li>Managed campaign materials for student events and career workshops, helping increase registrations by 30%.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="entry rv">
-        <div class="entry-when">2021 – 2022</div>
-        <div>
-          <div class="entry-org"><span>Enactus HKUST</span></div>
-          <div class="entry-role">Project Member</div>
-          <ul>
-            <li>Created Cantonese social media guides and introductory digital-marketing workshops for neighbourhood retailers.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section id="skills" aria-labelledby="h-skills">
-      <div class="sec-head rv">
-        <span class="sec-num">06</span>
-        <h2 id="h-skills">Skills &amp; Tools</h2>
-        <span class="line"></span>
-      </div>
-
-      <div class="skills">
-        <div class="rv">
-          <h3>Marketing &amp; Analytics</h3>
-          <ul>
-            <li>Campaign planning</li>
-            <li>CRM</li>
-            <li>GA4</li>
-            <li>Excel</li>
-            <li>Power BI</li>
-            <li>Tableau</li>
-            <li>SPSS</li>
-            <li>SQL</li>
-          </ul>
-        </div>
-        <div class="rv">
-          <h3>Creative &amp; Research</h3>
-          <ul>
-            <li>Canva</li>
-            <li>Figma</li>
-            <li>Photoshop</li>
-            <li>Qualtrics</li>
-            <li>Social listening</li>
-            <li>Photography</li>
-            <li>Short-form video</li>
-          </ul>
-        </div>
-        <div class="rv">
-          <h3>Awards</h3>
-          <ul>
-            <li>HKU MSc Entrance Scholarship — 2025</li>
-            <li>HKUST Marketing Case Competition, First Runner-up — 2024</li>
-            <li>HKUST Dean's List — 2022–23, 2023–24</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tags rv">
-        <span class="tag">Street photography</span>
-        <span class="tag">Trail running</span>
-        <span class="tag">Specialty coffee</span>
-        <span class="tag">Sustainable fashion</span>
-        <span class="tag">Travel journaling</span>
-        <span class="tag">Independent bookstores</span>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="h-contact">
-      <div class="sec-head rv">
-        <span class="sec-num">07</span>
-        <h2 id="h-contact">Contact</h2>
-        <span class="line"></span>
-      </div>
-
-      <div class="contact-grid rv">
-        <div>
-          <div class="k">Email</div>
-          <div class="v"><a href="mailto:chloe.chan.marketing@hku.com">chloe.chan.marketing@hku.com</a></div>
-        </div>
-        <div>
-          <div class="k">Phone</div>
-          <div class="v"><a href="tel:+85251234567">+852 5123 4567</a></div>
-        </div>
-        <div>
-          <div class="k">LinkedIn</div>
-          <div class="v"><a href="https://linkedin.com/in/chloe-chan-marketing-demo" target="_blank" rel="noopener">/in/chloe-chan-marketing</a></div>
-        </div>
-        <div>
-          <div class="k">Based in</div>
-          <div class="v">Hong Kong SAR</div>
-        </div>
-      </div>
-
-      <a class="cta rv" href="mailto:chloe.chan.marketing@hku.com?subject=Hello%20Chloe">
-        Get in touch
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6"/>
-        </svg>
-      </a>
-    </section>
-
-  </main>
-</div>
-
-<footer class="wrap">
-  <span>Chloe Chan — Marketing &amp; Consumer Insights</span>
-  <span>Hong Kong SAR · <span data-year>2026</span></span>
-</footer>
-
-<button class="to-top" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 19V5M6 11l6-6 6 6"/>
+      <!-- Ultra-fine high-frequency risograph cotton-ink grain (applied strictly to ink strokes, never dirtying paper) -->
+      <filter id="riso-ink" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="7" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0.14 0.88" result="alphaGrain" />
+        <feComposite in="SourceGraphic" in2="alphaGrain" operator="in" />
+      </filter>
+    </defs>
   </svg>
-</button>
 
-<script src="assets/main.js" defer></script>
+  <main class="viewport-shell">
+    <!-- 1600x900 Spotless Smoked-Oak & 600g Cotton-Rag Curio Tray Stage -->
+    <div id="cabinet" class="cabinet view-hub" role="application" aria-label="晴日百物匣解谜游戏">
+
+      <!-- Living Afternoon Olive-Branch Dappled Sunlight Shadow (14s gentle breeze cycle, shared across Hub & Drawers) -->
+      <div class="foliage-breeze" aria-hidden="true">
+        <svg viewBox="0 0 540 420" width="540" height="420">
+          <defs>
+            <filter id="foliage-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="11" />
+            </filter>
+          </defs>
+          <g filter="url(#foliage-blur)" fill="#5c4932">
+            <!-- Primary diagonal olive branch -->
+            <path d="M-24,-16 C48,46 132,126 246,208 C294,242 332,272 372,306" stroke="#5c4932" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <!-- Soft elongated olive leaves along main stem -->
+            <ellipse cx="78" cy="36" rx="44" ry="12" transform="rotate(-14 78 36)"/>
+            <ellipse cx="48" cy="96" rx="42" ry="11.5" transform="rotate(42 48 96)"/>
+            <ellipse cx="146" cy="82" rx="48" ry="13" transform="rotate(-8 146 82)"/>
+            <ellipse cx="116" cy="148" rx="46" ry="12" transform="rotate(48 116 148)"/>
+            <ellipse cx="218" cy="138" rx="45" ry="11.5" transform="rotate(-12 218 138)"/>
+            <ellipse cx="188" cy="206" rx="44" ry="11" transform="rotate(52 188 206)"/>
+            <ellipse cx="292" cy="198" rx="42" ry="10.5" transform="rotate(-6 292 198)"/>
+            <ellipse cx="268" cy="264" rx="40" ry="10.5" transform="rotate(46 268 264)"/>
+            <ellipse cx="348" cy="272" rx="34" ry="9" transform="rotate(24 348 272)"/>
+            <!-- Secondary upper twig -->
+            <path d="M98,-20 C166,18 242,58 326,96" stroke="#5c4932" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="192" cy="12" rx="40" ry="10" transform="rotate(-16 192 12)"/>
+            <ellipse cx="264" cy="48" rx="42" ry="10.5" transform="rotate(8 264 48)"/>
+            <ellipse cx="322" cy="86" rx="34" ry="9" transform="rotate(22 322 86)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Prominent Tactile Top-Left Back-to-Room Button (Drawer Mode Only) -->
+      <button id="btn-hub-back" class="hub-back-btn" type="button" title="返回房间大场景 (Esc)" aria-label="返回房间大场景">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="11.5 4.8 6.2 10 11.5 15.2"/>
+          <line x1="6.8" y1="10" x2="16.2" y2="10"/>
+        </svg>
+        <span class="hub-back-label">返回房间</span>
+      </button>
+
+      <!-- Whisper-Quiet Frameless Gallery Micro-Icons Tucked Outside Top-Right Oak Frame -->
+      <div class="gallery-controls" aria-label="画廊控制">
+        <button id="btn-reset" class="micro-icon-btn" type="button" title="重置本屉物件" aria-label="重置本屉物件">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.2 8.2A6.2 6.2 0 1 1 5.6 14.3"/>
+            <polyline points="3.5 4.2 3.8 8.4 8 8.1"/>
+          </svg>
+        </button>
+        <button id="btn-hint" class="micro-icon-btn" type="button" title="渐进提示" aria-label="查看渐进提示">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 3.2a4.6 4.6 0 0 0-2.7 8.3c.6.45 1 1.15 1 1.9h3.4c0-.75.4-1.45 1-1.9A4.6 4.6 0 0 0 10 3.2z"/>
+            <line x1="8.3" y1="15.8" x2="11.7" y2="15.8"/>
+            <line x1="9" y1="17.8" x2="11" y2="17.8"/>
+          </svg>
+        </button>
+        <button id="btn-mute" class="micro-icon-btn" type="button" title="拟声音效：开" aria-label="开关拟声音效" aria-pressed="false">
+          <svg class="icon-sound-on" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3.5 8 7.2 8 11.2 4.6 11.2 15.4 7.2 12 3.5 12"/>
+            <path d="M14 7.4a3.8 3.8 0 0 1 0 5.2"/>
+            <path d="M16.1 5.4a6.6 6.6 0 0 1 0 9.2"/>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3.5 8 7.2 8 11.2 4.6 11.2 15.4 7.2 12 3.5 12"/>
+            <line x1="14" y1="7.5" x2="17.6" y2="12.5"/>
+            <line x1="17.6" y1="7.5" x2="14" y2="12.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progressive Non-Spoiler Archival Hint Card (Anchored cleanly below micro-icons when toggled) -->
+      <div id="hint-popover" class="hint-popover" hidden>
+        <div class="hint-header">
+          <span id="hint-tier-label">提示 1 / 3</span>
+          <button id="btn-close-hint" class="hint-close" type="button" aria-label="关闭提示">×</button>
+        </div>
+        <p id="hint-body" class="hint-body"></p>
+        <div class="hint-footer">
+          <button id="btn-more-hint" class="hint-next-btn" type="button">再看一步</button>
+        </div>
+      </div>
+
+      <!-- LEFT: Inner Smoked-Oak Tray Cavity Aligned to the Pixel (x:108..1004, y:115..792) -->
+      <section class="drawer-well" aria-label="抽屉解谜桌面">
+        <div id="drawer-sheet" class="drawer-sheet">
+          <!-- Layer 1: Subtle level environmental accents -->
+          <div id="layer-env" class="stage-layer layer-env" aria-hidden="true"></div>
+
+          <!-- Layer 2: Static Puzzle Anchors (不可交互解密物件，平贴棉纸) -->
+          <div id="layer-static" class="stage-layer layer-static"></div>
+
+          <!-- Layer 3: Interactive Puzzle Objects (仅支持点击旋转 45° + 拖拽移动) -->
+          <div id="layer-interactive" class="stage-layer layer-interactive"></div>
+        </div>
+      </section>
+
+      <!-- First-Interaction Whisper Prompt Outside Bottom Oak Rim (Auto-fades permanently after 1 rotate + 1 drag) -->
+      <div id="verb-hint" class="verb-hint">
+        <span>点击旋转物件</span>
+        <span class="verb-sep">·</span>
+        <span>拖拽自由移动</span>
+      </div>
+
+      <!-- Transient Whisper Gallery Completion Line (Non-blocking, zero modal!) -->
+      <div id="gallery-whisper" class="gallery-whisper" aria-live="polite"></div>
+
+      <!-- RIGHT: Seamless Dieter-Rams Porcelain & Brushed-Brass Hardware Inside Debossed Groove -->
+      <aside class="side-panel" aria-label="陶瓷机械密码锁与8格抽屉">
+        <span id="sr-status" class="sr-only" aria-live="polite"></span>
+
+        <section id="lock-housing" class="lock-housing" aria-label="6键陶瓷机械密码锁">
+          <!-- 4 Recessed Amber Jewel Indicator Pearls -->
+          <div class="bulb-row" aria-label="密码输入指示灯">
+            <span class="bulb" data-slot="0"></span>
+            <span class="bulb" data-slot="1"></span>
+            <span class="bulb" data-slot="2"></span>
+            <span class="bulb" data-slot="3"></span>
+          </div>
+
+          <!-- Deep Charcoal Recessed Mechanical Keypad Bezel + 6 Sculpted Concave Porcelain Keycaps -->
+          <div class="keypad-well">
+            <div class="keypad-grid" role="group" aria-label="字母陶瓷按键 A 到 F">
+              <button class="keycap" type="button" data-key="A" aria-label="输入 A"><span class="keycap-dish"><span class="keycap-glyph">A</span></span></button>
+              <button class="keycap" type="button" data-key="B" aria-label="输入 B"><span class="keycap-dish"><span class="keycap-glyph">B</span></span></button>
+              <button class="keycap" type="button" data-key="C" aria-label="输入 C"><span class="keycap-dish"><span class="keycap-glyph">C</span></span></button>
+              <button class="keycap" type="button" data-key="D" aria-label="输入 D"><span class="keycap-dish"><span class="keycap-glyph">D</span></span></button>
+              <button class="keycap" type="button" data-key="E" aria-label="输入 E"><span class="keycap-dish"><span class="keycap-glyph">E</span></span></button>
+              <button class="keycap" type="button" data-key="F" aria-label="输入 F"><span class="keycap-dish"><span class="keycap-glyph">F</span></span></button>
+            </div>
+          </div>
+
+          <!-- Deep Mechanical Trough Holding Pure Solid Horizontally Brushed Satin-Brass Push Bar (Zero Printed Text!) -->
+          <div class="brass-well">
+            <button id="btn-unlock" class="brass-bar" type="button" title="按下黄铜推杆解锁" aria-label="按下拉丝黄铜推杆解锁抽屉">
+              <span class="brass-bevel" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Tiny Machined Recessed Brass Reset Micro-Pin (Unobtrusive clear input) -->
+          <button id="btn-clear" class="btn-clear-pin" type="button" title="清空已输入密码 (Backspace)" aria-label="清空已输入密码"></button>
+        </section>
+
+        <!-- Pure Passive 8-Gem Collection Progress Row (Non-Clickable; Switch Levels Exclusively via Grand Room Hub!) -->
+        <div class="drawer-pips-wrap" aria-label="本匣解锁收藏进度">
+          <div id="drawer-grid" class="drawer-pips"></div>
+        </div>
+      </aside>
+
+      <!-- M3 REAL-ROOM SUNLIT ATELIER HUB PANORAMA (1600x900 Interactive Room Exploration Scene) -->
+      <section id="hub-scene" class="hub-scene" aria-label="晴日百物匣午后画室大场景">
+        <header class="hub-header">
+          <h1 class="hub-title">晴 日 百 物 匣</h1>
+          <div class="hub-rule" aria-hidden="true"></div>
+          <p class="hub-subtitle">CURIO DESK</p>
+        </header>
+
+        <div class="hub-controls" aria-label="房间目录控制">
+          <button id="btn-hub-clear-save" class="micro-icon-btn hub-clear-btn" type="button" title="清空通关收藏进度" aria-label="清空通关收藏进度" hidden>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.2 8.2A6.2 6.2 0 1 1 5.6 14.3"/>
+              <polyline points="3.5 4.2 3.8 8.4 8 8.1"/>
+            </svg>
+          </button>
+          <button id="btn-hub-mute" class="micro-icon-btn" type="button" title="拟声音效：开" aria-label="开关拟声音效" aria-pressed="false">
+            <svg class="icon-sound-on" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3.5 8 7.2 8 11.2 4.6 11.2 15.4 7.2 12 3.5 12"/>
+              <path d="M14 7.4a3.8 3.8 0 0 1 0 5.2"/>
+              <path d="M16.1 5.4a6.6 6.6 0 0 1 0 9.2"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3.5 8 7.2 8 11.2 4.6 11.2 15.4 7.2 12 3.5 12"/>
+              <line x1="14" y1="7.5" x2="17.6" y2="12.5"/>
+              <line x1="17.6" y1="7.5" x2="14" y2="12.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="hub-hotspots" class="hub-hotspots" role="navigation" aria-label="房间内八件可探索物件"></div>
+
+        <footer class="hub-footer">
+          <div id="hub-pips" class="hub-pips" aria-hidden="true"></div>
+          <p id="hub-progress-text" class="hub-progress-text">探索房间物件解开谜匣 · 已启封 0 / 08</p>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="js/audio.js?v=6"></script>
+  <script defer src="js/levels.js?v=10"></script>
+  <script defer src="js/interaction.js?v=6"></script>
+  <script defer src="js/main.js?v=6"></script>
 </body>
 </html>
